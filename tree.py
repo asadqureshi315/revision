@@ -213,3 +213,25 @@ def invertTree(self, root: TreeNode | None) -> TreeNode | None:
     self.invertTree(root.left)
     self.invertTree(root.right)
     return root 
+
+# The diameter of a binary tree is the length of the longest path between any two nodes in a tree. This path may or may not pass through the root.
+# The length of a path between two nodes is represented by the number of edges between them.
+
+def diameter(self, root:TreeNode| None)-> int:
+    if not root:
+        return 0
+    maxD=0
+    # we declare a function which calcs depth of a path
+    def depth(self, node:TreeNode | None)-> int:
+        nonlocal maxD # this means this function can update variable declared in its parent function
+        if not root:
+            return 0
+        # we rucersiverly go down the tree and store the result in variables
+        left=depth(root.left)
+        right=depth(root.right)
+        # diameter is the sum of left edges and right edges
+        maxD=max(maxD, left+right)
+        # we return 1+ max of left and right because the depth function is calc the depth of the left and right subtree
+        return 1 + max(left,right)
+    depth(root)
+    return maxD
