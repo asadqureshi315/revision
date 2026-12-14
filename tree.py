@@ -186,6 +186,28 @@ def postorderTraversal(self, root: TreeNode | None, l=None) -> list[int]:
         result.append(stack2.pop().val)
     return result
 
+# Recursive
+def maxDepth(self,root:TreeNode | None)->int:
+    if not root:
+        return 0
+    return 1+max(maxDepth(root.left),maxDepth(root.right))
+
+# Iterative 
+def maxDepth(self, root: TreeNode | None) -> int:
+    if not root:
+        return 0
+    maxD=0
+    stack=[(root,1)]
+    while stack:
+        pointer, depth=stack.pop()
+        if pointer.left:
+            stack.append((pointer.left, depth+1))            
+        if pointer.right:
+        
+            stack.append((pointer.right, depth+1))
+    maxD=max(maxD, depth)
+    return maxD
+
 # maintain a stack of whichever node we iterate,
 # if node has left or right subtree we swap them then append those subtree to stack as well
 # keep doing it, till there is something in stack
