@@ -258,24 +258,22 @@ def diameter(self, root:TreeNode| None)-> int:
     depth(root)
     return maxD
 
-class Solution:
-    def isBalanced(self, root: TreeNode | None) -> bool:
-        if not root:
-            return True
 
-        def depth(node: TreeNode | None):
-            if not node:
-                return 0
+def isBalanced(self, root: TreeNode | None) -> bool:
+    if not root:
+        return True
+    def depth(node: TreeNode | None): # calc depth of each subtree
+        if not node:
+            return 0 # return 0 if subtree doesnt exist
 
-            left = depth(node.left)
-            right = depth(node.right)
+        left = depth(node.left) # left subtree
+        right = depth(node.right) # right subtree
+        
+        if left == -1 or right == -1: # -1 means that a subtree somewhere below the current node is already unbalanced. We don't need to calculate its height anymore, so we propagate -1 upwards.
+            return -1
+            
+        if abs(left-right) > 1: # if diff in height is > 1, we return -1
+            return -1
 
-            if left == -1 or right == -1:
-                return -1
-
-            if abs(left-right) > 1:
-                return -1
-
-            return 1 + max(left, right)
-
-        return depth(root) != -1
+        return 1 + max(left, right) # height of a tree is height of its longest subtree
+    return depth(root) != -1 # if any subtree anywhere is unbalanced it will return -1 i.e. unbalanced therefore False, else True
