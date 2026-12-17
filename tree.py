@@ -277,3 +277,17 @@ def isBalanced(self, root: TreeNode | None) -> bool:
 
         return 1 + max(left, right) # height of a tree is height of its longest subtree
     return depth(root) != -1 # if any subtree anywhere is unbalanced it will return -1 i.e. unbalanced therefore False, else True
+
+def sameTree(p: TreeNode | None, q: TreeNode | None)->bool:
+    def match(n1: TreeNode | None,n2: TreeNode | None):
+        if not n1 and not n2:
+            return True
+        if not n1 or not n2:
+            return False
+        if n1.val !==n2.val:
+            return False
+        left=match(n1.left,n2.left)
+        right=match(n1.right,n2.right)
+        return left and right
+    return match(p,q)
+
