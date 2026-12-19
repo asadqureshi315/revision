@@ -291,3 +291,42 @@ def sameTree(p: TreeNode | None, q: TreeNode | None)->bool:
         return left and right
     return match(p,q)
 
+
+class Solution:
+    def isSubtree(self, root: TreeNode | None, subRoot: TreeNode | None) -> bool:
+        def same(n1, n2):
+            # Both empty means they match.
+            if not n1 and not n2:
+                return True
+
+            # Only one empty means they don't match.
+            if not n1 or not n2:
+                return False
+
+            # Values must match.
+            if n1.val != n2.val:
+                return False
+
+            # Compare left and right children recursively.
+            left = same(n1.left, n2.left)
+            right = same(n1.right, n2.right)
+
+            return left and right
+
+        def checkSubTree(node):
+            # No node means nothing to search.
+            if not node:
+                return False
+
+            # Try matching the entire subtree from this node.
+            if same(node, subRoot):
+                return True
+
+            # If it doesn't match, search the left and right sides.
+            return (
+                checkSubTree(node.left) or
+                checkSubTree(node.right)
+            )
+
+        return checkSubTree(root)
+
