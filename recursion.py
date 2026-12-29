@@ -1,3 +1,13 @@
+# basic recursion pattern
+def recursive_function(input):
+    if base_condition:
+        return base_value
+
+    smaller_result = recursive_function(smaller_input)
+
+    return combine(input, smaller_result)
+
+
 def count(n):
     if n == 0:
         return
@@ -63,3 +73,14 @@ def reverse(s):
     if n <= 1:
         return s
     return s[n-1] + reverse(s[0:n-1])
+
+
+def findMax(nums):
+    n = len(nums)
+    if n == 1:
+        return nums[0]
+    remaining_max = findMax(nums[1:])
+    if nums[0] >= remaining_max:
+        return nums[0]
+    else:
+        return remaining_max
