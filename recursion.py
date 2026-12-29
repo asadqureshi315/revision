@@ -84,3 +84,14 @@ def findMax(nums):
         return nums[0]
     else:
         return remaining_max
+
+
+def isPalindrome(s,i,n):
+    if i>=n//2:
+        return True
+    if s[i]!=s[n]:
+        return False
+    return isPalindrome(s,i+1,n-1)    
+print(isPalindrome("racecar",0,6))
+print(isPalindrome("hello",0,4))
+
